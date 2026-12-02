@@ -43,6 +43,7 @@ tasks:
       - task: up:config
       - task: up:aqua
       - task: up:pinact
+      - task: up:lock
       - task: up:zizmor
       - task: up:prek
       - task: up:gau
@@ -95,6 +96,16 @@ tasks:
     cmds:
       - cmd: pinact run -u
         ignore_error: true
+    dir: "{{.USER_WORKING_DIR}}"
+
+  up:lock:
+    summary: |
+      - Lock ファイルが存在する場合に更新
+      - pinact と競合するので、pinact の後に処理して上書きする
+    status:
+      - test ! -f .github/workflows/actions.lock
+    cmds:
+      - gh actions-lock
     dir: "{{.USER_WORKING_DIR}}"
 
   up:zizmor:
