@@ -3,10 +3,10 @@
 packages:
   - name: argoproj/argo-cd@v3.6.4
   - name: Azure/kubelogin@v0.2.22
-  - name: derailed/k9s@v0.51.0
+  - name: derailed/k9s@v0.60.0
   - name: hadolint/hadolint@v2.15.1
-  - name: helm/helm@v4.3.2
-  - name: istio/istio/istioctl@1.32.0
+  - name: helm/helm@v4.3.3
+  - name: istio/istio/istioctl@1.32.1
   - name: kubecolor/kubecolor@v0.9.0
   - name: kubernetes-sigs/kind@v0.33.0
   - name: kubernetes/kubeadm@v1.37.3
