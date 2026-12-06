@@ -1,7 +1,7 @@
 ---
 # お気に入りのツール。主にコマンド置き換えなど
 packages:
-  - name: ajeetdsouza/zoxide@v0.10.0
+  - name: ajeetdsouza/zoxide@v0.11.0
   - name: BurntSushi/ripgrep@16.0.0
   - name: charmbracelet/glow@v3.1.0
   - name: dandavison/delta@0.23.0
