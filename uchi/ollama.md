@@ -47,6 +47,7 @@ WARNING: see https://learn.microsoft.com/en-us/windows/wsl/systemd#how-to-enable
 ```sh {schema=alias}
 alias aliasol="alias | grep ollama"
 alias ol="ollama"
+alias olc="git_commit_by_ollama"
 ```
 
 ## environment
@@ -79,7 +80,7 @@ alias ol="ollama"
 - コミットを作成する関数を用意
 
 ```sh {schema=function}
-gcol() {
+git_commit_by_ollama() {
   diff=$(git diff --cached -- ':(exclude)*lock*' ':(exclude)*.min.*')
 
   if [ -z "$diff" ]; then
@@ -119,7 +120,8 @@ $*
 "
   fi
 
-  prompt="あなたは優秀なソフトウェアエンジニアです。以下の「変更ファイルの全体コード」「git diff」「直近のコミット履歴」をもとに、Contextual Commits の考え方に従って「変更の意図・背景（Why）」を重視した日本語のGitコミットメッセージを作成してください。内容はできるだけ簡潔に、体言止めとします。
+  prompt="あなたは優秀なソフトウェアエンジニアです。
+以下の「git diff」をもとに Contextual Commits の考え方に従って「変更の意図・背景（Why）」を重視した日本語のGitコミットメッセージを作成してください。
 
 # 出力フォーマット（この形式のみを出力し、前置きや \`\`\` などの装飾は一切含めないこと）
 {type}({scope}): {変更の要点をできる限り簡潔に表すタイトル（50文字以内）自明である内容は省略すること}
@@ -132,6 +134,13 @@ $*
 - {type} は feat, fix, refactor, docs, style, test, chore のいずれかを選ぶこと。
 - 変更対象のファイル名や機能から適切な {scope} を推測すること（特定できなければ省略可）。
 - 単なるコードの書き換え内容の説明ではなく、ファイル全体の文脈から「なぜそうしたのか」という目的・意図が伝わる表現にすること。
+- 内容はできるだけ簡潔に体言止めで記述すること。
+- ですますしました等の説明をしないこと（体言止め）。
+- 変更量が少ない場合に説明を捏造したり増やさないこと。
+- 必要に応じて「変更ファイルの全体コード」「直近のコミット履歴」を参考にすること
+
+【git diff（具体的な変更箇所）】
+${diff}
 
 ${user_context}【直近のコミット履歴】
 ${recent_logs}
@@ -141,9 +150,7 @@ ${changed_files}
 
 【変更ファイルの全体コード（ステージング状態）】
 ${files_content}
-
-【git diff（具体的な変更箇所）】
-${diff}"
+"
 
   echo "生成中..."
   msg=$(printf "%s" "$prompt" | ollama run qwen2.5-coder:3b --hidethinking 2>/dev/null \
@@ -162,10 +169,10 @@ ${diff}"
   read -r confirm
   case "$confirm" in
     [yY])
-      git commit -m "$msg"
+      git commit -v -m "$msg"
       ;;
     [eE])
-      git commit -e -m "$msg"
+      git commit -v -e -m "$msg"
       ;;
     *)
       echo "キャンセルしました。"
