@@ -2,13 +2,13 @@
 # k8s 関係のツール
 packages:
   - name: argoproj/argo-cd@v3.6.7
-  - name: Azure/kubelogin@v0.2.22
+  - name: Azure/kubelogin@v0.2.23
   - name: derailed/k9s@v0.60.0
-  - name: hadolint/hadolint@v2.16.1
+  - name: hadolint/hadolint@v2.17.0
   - name: helm/helm@v4.3.3
-  - name: istio/istio/istioctl@1.32.1
+  - name: istio/istio/istioctl@1.32.2
   - name: kubecolor/kubecolor@v0.9.0
   - name: kubernetes-sigs/kind@v0.33.0
-  - name: kubernetes/kubeadm@v1.37.4
-  - name: kubernetes/kubectl@v1.37.4
+  - name: kubernetes/kubeadm@v1.38.0
+  - name: kubernetes/kubectl@v1.38.0
   - name: kyverno/chainsaw@v0.2.15
