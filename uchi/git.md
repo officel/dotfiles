@@ -19,6 +19,7 @@ create: 2026-09-06
 
 ```sh {schema=alias}
 alias aliasg='alias | grep git'
+alias git='LANGUAGE=en git'
 alias cr='cd "$(git rev-parse --show-toplevel)"'
 alias g='git'
 alias ga='git add'
